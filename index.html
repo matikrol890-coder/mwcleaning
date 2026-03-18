@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MWcleaning - Profesjonalny Detailing Zabierzów</title>
+    <style>
+        /* --- RESET & STYLE PODSTAWOWE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        /* --- SEKCJA HERO --- */
+        .hero {
+            height: 85vh;
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?q=80&w=2069&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 4.5rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ffffff, #666666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 30px;
+            max-width: 600px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 45px;
+            background-color: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 0px; /* Ostry, nowoczesny wygląd */
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        /* --- SEKCJA PAKIETY --- */
+        .packages {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .packages h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 60px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .package-card {
+            background-color: #111;
+            padding: 50px 40px;
+            border: 1px solid #222;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .package-card:hover {
+            border-color: #444;
+            background-color: #151515;
+        }
+
+        .package-card.featured {
+            border: 1px solid #fff;
+        }
+
+        .package-card h3 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 25px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .package-card ul {
+            list-style: none;
+            margin-bottom: 40px;
+            flex-grow: 1;
+        }
+
+        .package-card li {
+            margin-bottom: 15px;
+            color: #999;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .package-card li::before {
+            content: '—';
+            color: #fff;
+            margin-right: 15px;
+        }
+
+        /* --- CENY --- */
+        .price-container {
+            text-align: center;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #555;
+            font-size: 1.1rem;
+            display: block;
+        }
+
+        .new-price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #fff;
+            display: block;
+            margin-bottom: 25px;
+        }
+
+        /* --- KONTAKT --- */
+        .contact {
+            padding: 100px 20px;
+            background-color: #050505;
+            text-align: center;
+            border-top: 1px solid #111;
+        }
+
+        .contact h2 { margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px;}
+
+        .contact-details p {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        .phone-link {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            background-color: #050505;
+            color: #333;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>MWcleaning</h1>
+        <p>Detailing • Wnętrza • Pasja • Zabierzów</p>
+        <a href="#contact" class="btn">Zarezerwuj termin</a>
+    </header>
+
+    <section class="packages">
+        <h2>Oferta Limitowana</h2>
+        <div class="package-grid">
+            
+            <div class="package-card">
+                <h3>Podstawowy</h3>
+                <ul>
+                    <li>Dokładne odkurzanie wnętrza</li>
+                    <li>Czyszczenie kokpitu i plastików</li>
+                    <li>Pranie tapicerki lub czyszczenie skór</li>
+                    <li>Mycie szyb (wewnątrz i zewnątrz)</li>
+                    <li>Czyszczenie dywaników</li>
+                    <li>Perfumeria wnętrza</li>
+                </ul>
+                <div class="price-container">
+                    <span class="old-price">200 PLN</span>
+                    <span class="new-price">149 PLN</span>
+                    <a href="#contact" class="btn">Wybieram</a>
+                </div>
+            </div>
+
+            <div class="package-card featured">
+                <h3>Premium</h3>
+                <ul>
+                    <li><strong>Wszystko z Pakietu Podstawowego</strong></li>
+                    <li>Mycie zewnątrz (metoda na dwa wiadra)</li>
+                    <li>Czyszczenie felg i nadkoli</li>
+                    <li>Pędzelkowanie detali (emblematy, szczeliny)</li>
+                    <li>Dekontaminacja lakieru</li>
+                    <li>Osuszanie delikatnym ręcznikiem</li>
+                    <li>Mycie wnęk drzwiowych</li>
+                </ul>
+                <div class="price-container">
+                    <span class="old-price">400 PLN</span>
+                    <span class="new-price">299 PLN</span>
+                    <a href="#contact" class="btn" style="background-color: #fff; color: #000;">Zamawiam</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Kontakt</h2>
+        <div class="contact-details">
+            <a href="tel:+48536408734" class="phone-link">536 408 734</a>
+            <p>✉️ carcleaning@interia.pl</p>
+            <p>📍 ul. Leśna 19, 32-080 Zabierzów</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 MWcleaning Detailing Studio.</p>
+    </footer>
+
+</body>
+</html>
